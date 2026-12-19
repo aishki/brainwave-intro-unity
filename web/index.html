@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brainwave+ intro</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #020310; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  p { position: fixed; inset: auto 0 24px; text-align: center; color: #b9b3e6; font: 14px system-ui; }
+</style>
+<canvas id="c"></canvas>
+<p id="note">Press R to replay</p>
+<script type="module">
+  import { createSpark } from './spark.js';
+  try {
+    // Pass { fontUrl: './your-font.woff2' } to change the lettering.
+    const spark = await createSpark(document.getElementById('c'), { fontUrl: './font.woff2' });
+    addEventListener('keydown', (e) => { if (e.key === 'r' || e.key === 'R') spark.replay(); });
+  } catch (e) {
+    console.error(e);
+    document.getElementById('note').textContent = 'This needs a browser with WebGPU, such as desktop Chrome.';
+  }
+</script>
+</html>

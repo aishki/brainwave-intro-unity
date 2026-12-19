@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><script type="module">
+import { loadFont, createNetwork } from '/web/network-generator.js';
+try {
+  const q = new URLSearchParams(location.search);
+  const family = await loadFont('/font');
+  if (q.get('font') === '1' && family !== 'IntroFont') throw new Error('the font did not load');
+  const text = q.get('text'), aspect = 16 / 9, focal = 1.6;
+  const net = createNetwork({ family, seed: 3, spacing: 11, text });
+  // The same framing maths spark.js uses to size the network to the screen.
+  const dist = Math.max(net.textHalf[0] * focal / (0.8 * aspect), net.textHalf[1] * focal / 0.62) * 1.04;
+  const halfX = dist * aspect / focal, halfY = dist / focal;
+  const laid = net.layoutNetwork(halfX, halfY);
+  const r = (v) => Math.round(v * 1e5) / 1e5;
+  const nodes = [];
+  for (let i = 0; i < net.count; i++) for (let k = 0; k < 16; k++) nodes.push(r(laid.nodes[i * 24 + k]));
+  const body = JSON.stringify({ text, nodeCount: net.count, curveCount: laid.curveCount, dustCount: net.dustCount,
+    viewDistance: r(dist), halfWidth: r(halfX), halfHeight: r(halfY), start: net.start.map(r),
+    nodes, curves: Array.from(laid.curves, r), dust: Array.from(net.dust, r) });
+  await fetch('/done', { method: 'POST', body });
+} catch (e) { await fetch('/fail', { method: 'POST', body: String(e) }); }
+</script>

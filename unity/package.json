@@ -1,0 +1,10 @@
+{
+  "name": "com.aishki.brainwave-intro",
+  "version": "0.1.0",
+  "displayName": "Brainwave+ Intro",
+  "description": "The Brainwave+ intro and neuron network as a live 3D scene for VR.",
+  "unity": "2022.3",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "14.0.0"
+  }
+}
